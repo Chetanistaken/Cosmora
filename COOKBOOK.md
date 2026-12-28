@@ -1,26 +1,10 @@
+
 <!-- SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 SPDX-License-Identifier: OpenMDW-1.1 -->
 
-# Cosmos Cookbook
+# Cosmora Cookbook
 
-Start from what you want to achieve. Every recipe here leverages Cosmos to help you reach an objective.
-
-<!--
-Maintainer notes (not rendered):
-- Every URL lives once, in the link block at the bottom. Update the definition there when a recipe moves.
-- The inference entries below link to skills/ in NVIDIA/cosmos. Framework recipes keep their tracked URLs.
-- Replace a recipe's Coming soon label only after its entry files are on the owning repository’s `main`.
-- One short name per recipe. The section supplies the verb.
-- Industry and GPU-budget codes are the legend's codes, nothing else. Use the same codes in each skill's
-  metadata so agents can filter on them.
-- ANY means the recipe is not tied to one industry. MFG covers manufacturing and other industrial sites.
-- GPU budget lists every size a documented full run needs (smoke tests do not count).
-  A blank cell means the recipe does not state it yet.
-- The animated NEW badge after "Simulation" is assets/brand/badge-new.svg. Keep `&nbsp;` before it: a plain
-  space changes the heading anchor to #simulation- and breaks every link to #simulation.
-  README.md and docs/reference/models.md use the same badge; `git grep badge-new.svg` lists every use.
-  Remove them all, and this note, once Simulation is no longer new.
--->
+Start with what you want to achieve. This cookbook organizes practical workflows built around NVIDIA Cosmos and the wider Physical AI ecosystem, helping you explore, train, optimize, deploy, and evaluate world models.
 
 **Jump to:** [Inference](#inference) · [Simulation](#simulation) · [Post-training](#post-training) · [Distillation](#distillation) · [Quantization](#quantization) · [Evaluation](#evaluation)
 
@@ -29,17 +13,19 @@ Maintainer notes (not rendered):
 
 | Code | Industry | Code | GPU budget |
 | :-: | --- | :-: | --- |
-| `ANY` | any industry | `S` | 1 GPU, up to 96 GB |
-| `AV` | autonomous vehicles | `M` | 1 GPU over 96 GB, or 2–8 GPUs |
-| `ROB` | robotics | `L` | 9–64 GPUs |
-| `INFRA` | smart infrastructure | `XL` | more than 64 GPUs |
-| `MFG` | manufacturing and industrial sites |  |  |
-| `AG` | agriculture |  |  |
-| `MED` | healthcare |  |  |
+| `ANY` | Any industry | `S` | 1 GPU, up to 96 GB |
+| `AV` | Autonomous vehicles | `M` | 1 GPU over 96 GB, or 2–8 GPUs |
+| `ROB` | Robotics | `L` | 9–64 GPUs |
+| `INFRA` | Smart infrastructure | `XL` | More than 64 GPUs |
+| `MFG` | Manufacturing and industrial sites | | |
+| `AG` | Agriculture | | |
+| `MED` | Healthcare | | |
 
 </details>
 
 ## Inference
+
+Explore model inference workflows for generation, visual reasoning, action policies, spatial control, and deployment.
 
 | Recipe | Industry | GPU budget |
 | --- | :-: | :-: |
@@ -47,19 +33,23 @@ Maintainer notes (not rendered):
 | **[Visual Reasoning][reason]**<br><sub>Captioning, VQA, grounding, temporal localization, physical plausibility</sub> | `ANY` `INFRA` | `S` `M` |
 | **[Action Policy][action]**<br><sub>Forward dynamics, inverse dynamics, policy</sub> | `AV` `ROB` | `S` |
 | **[Transfer][transfer]**<br><sub>Spatial controls: edge, blur, depth, segmentation, world-scenario map, multi-control</sub> | `ANY` `AV` | `S` `M` |
-| **[NIM deployment][nim]**<br><sub>Choose a run time (generation/reasoning), run accelerated inference from one container · [support matrix][nim-matrix]</sub> | `ANY` | `S` `M` |
+| **[NIM deployment][nim]**<br><sub>Choose a runtime (generation/reasoning), run accelerated inference from one container · [support matrix][nim-matrix]</sub> | `ANY` | `S` `M` |
 
 ## Simulation&nbsp;<a href="#simulation"><img src="assets/brand/badge-new.svg" alt="New"></a>
+
+Explore simulation workflows for autonomous driving, robotics, and sim-to-real transfer.
 
 | Recipe | Industry | GPU budget |
 | --- | :-: | :-: |
 | **[Multi-view multi-sensor driving SDG][transfer-auto]**<br><sub>Fine-tune Cosmos on driving data for multi-view + LiDAR joint generation · [Try example checkpoint][try-transfer-auto]</sub> | `AV` | `L` |
-| **[Autoregressive driving simulation][sim-auto]**<br><sub>Build autoregressive multi-view driving simulator · [Try example checkpoint][try-sim-auto]</sub> | `AV` | `M` |
-| **[Autoregressive bimanual simulation][sim-bimanual]**<br><sub>Build interactive neural simulator for robot policy· [Try example checkpoint][try-bimanual]</sub> | `ROB` | `M` |
-| **[Autoregressive sim-to-real transfer][sim-transfer]**<br><sub>Build autoregressive sim-to-real transfer model · [Try example checkpoint][try-sim-transfer]</sub> | `ROB` | `M` |
-| **Surgical simulation**<br><sub>*Coming soon*</sub> | `MED` |  |
+| **[Autoregressive driving simulation][sim-auto]**<br><sub>Build an autoregressive multi-view driving simulator · [Try example checkpoint][try-sim-auto]</sub> | `AV` | `M` |
+| **[Autoregressive bimanual simulation][sim-bimanual]**<br><sub>Build an interactive neural simulator for robot policy · [Try example checkpoint][try-bimanual]</sub> | `ROB` | `M` |
+| **[Autoregressive sim-to-real transfer][sim-transfer]**<br><sub>Build an autoregressive sim-to-real transfer model · [Try example checkpoint][try-sim-transfer]</sub> | `ROB` | `M` |
+| **Surgical simulation**<br><sub>*Coming soon*</sub> | `MED` | |
 
 ## Post-training
+
+Adapt supported world models to your datasets, tasks, and applications.
 
 | Recipe | Industry | GPU budget |
 | --- | :-: | :-: |
@@ -72,11 +62,15 @@ Maintainer notes (not rendered):
 
 ## Distillation
 
+Reduce inference cost and accelerate generation using fewer-step student models.
+
 | Recipe | Industry | GPU budget |
 | --- | :-: | :-: |
 | **[4-step students][distill]**<br><sub>4-step distillation guide, text-to-image, image-to-video</sub> | `ANY` | `L` |
 
 ## Quantization
+
+Explore lower-precision model deployment and optimized inference.
 
 | Recipe | Industry | GPU budget |
 | --- | :-: | :-: |
@@ -84,12 +78,16 @@ Maintainer notes (not rendered):
 
 ## Evaluation
 
+Evaluate generation quality, physical consistency, and model reasoning capabilities.
+
 | Benchmarks | Industry | GPU budget |
 | --- | :-: | :-: |
 | **Generation**<br><sub>[PAI-Bench-G][paibench-g] video · [PAI-Bench-C][paibench-c] controlled video · [PhysicsIQ][physics-iq] physics · [UniGenBench][unigenbench] images · [RBench][rbench] robotics</sub> | `ANY` `ROB` | `M` |
 | **Reasoning**<br><sub>[TAR & VANTAGE][vlmevalkit] with VLMEvalKit, on any OpenAI-compatible endpoint</sub> | `INFRA` | `S` |
 
 ---
+
+## Explore the upstream resources
 
 [gen]: https://nvda.ws/49eFoNL
 [reason]: https://nvda.ws/4jN9eid
@@ -117,3 +115,13 @@ Maintainer notes (not rendered):
 [unigenbench]: https://nvda.ws/4ACcEun
 [rbench]: https://nvda.ws/3WmyAup
 [vlmevalkit]: https://nvda.ws/3Xu4uW8
+
+## Attribution and Licensing
+
+Cosmora is an independently maintained community project built upon NVIDIA Cosmos. It is not an official NVIDIA product and is not developed, sponsored, or endorsed by NVIDIA.
+
+The recipes, models, model materials, and technical implementations referenced in this cookbook retain their respective upstream ownership and licensing terms.
+
+NVIDIA Cosmos Model Materials are subject to the applicable **OpenMDW-1.1** license. Preserve the original NVIDIA copyright notices, SPDX identifiers, and license terms when redistributing covered materials.
+
+Third-party projects, datasets, software, and assets may have separate licensing requirements. Always review the terms of the respective upstream resources before use or redistribution.
